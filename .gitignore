@@ -1,0 +1,6 @@
+/.lake/
+*.olean
+*.olean.*
+*.ir
+*.ir.sig
+.DS_Store

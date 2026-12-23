@@ -1,0 +1,95 @@
+version: v0.4
+project:
+  name: The Gilbert–Pollak inequality for marked points in the Euclidean plane
+  description: >-
+    Let P be a nonempty finite point set in the Euclidean plane. Mark a
+    nonempty finite set X of points on the union of all minimum spanning
+    trees of P, including their vertices. Add a hub to the complete graph
+    on P. A marked vertex gets a free link to the hub. A mark inside an
+    eligible edge supplies links to its endpoints, each costing the distance
+    from the mark to that endpoint. The Steiner length of X is at least
+    √3/2 times the saving in minimum spanning tree cost. Marking all vertices
+    gives the Gilbert–Pollak inequality. Over finite planar point sets with
+    at least two points, the ratio of Steiner length to minimum spanning
+    tree length attains its minimum √3/2 on an equilateral triangle.
+  authors: [Ilia Bardamov]
+  responsible_maintainers: [Ilia Bardamov]
+  license: Apache-2.0
+classification:
+  arxiv: [math.MG, math.CO]
+  msc2020: [05C05, 90C27]
+sources:
+  - title: The Steiner ratio of the Euclidean plane
+    authors: [Ilia Bardamov]
+    id: https://arxiv.org/abs/2612.20640v1
+    location: Theorems 2.1 and 1.1, Section 2 and the concluding discussion of Lean
+    type: paper
+    relationship: formalizes
+    note: >-
+      The manuscript and its Lean proof were developed together. This project
+      packages the author's Lean 4.36.0 proof from the ancillary archive.
+  - title: Steiner minimal trees
+    authors: [E. N. Gilbert, H. O. Pollak]
+    id: https://doi.org/10.1137/0116001
+    type: paper
+    relationship: background
+    note: The original planar ratio problem.
+  - title: An Ultrametric Approach to the Gilbert–Pollak Conjecture
+    authors: [Jialin He]
+    id: https://github.com/jeffreyhe2048/gilbert-pollak-conjecture/releases/tag/v1-2026-12-13
+    type: paper
+    relationship: background
+    note: The introduction to the source paper explains the relation to the cost of marks.
+related_formalizations:
+  - id: https://arxiv.org/src/2612.20640v1/anc/lean-atlas.zip
+    relationship: builds-on
+    note: The same GP proof with the ATLAS interface removed and Lean module visibility added.
+  - id: https://arxiv.org/src/2612.20640v1/anc/lean-proofs.zip
+    relationship: other
+    note: The author's original modular Lean 4.19 version of the same proof.
+  - id: https://github.com/cxd000369-a11y/gilbert-pollak-formal-proof/tree/8f3a60e1f8593230953048a79756d80ef225b814
+    relationship: independent
+    note: A related approach to the planar problem discussed in the source paper.
+  - id: 'https://palomar-registry.org/entry?id=PALOMAR-2026-12-18-000162&version=1'
+    relationship: independent
+    note: Adam Henriksson proves the sharp planar ratio via a triangulated disk.
+  - id: 'https://palomar-registry.org/entry?id=PALOMAR-2026-12-18-000017&version=1'
+    relationship: independent
+    note: Ji Zeng proves the planar network inequality via balanced trees and subdivisions.
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      tool_setup: >-
+        After exploratory work with ChatGPT, Codex found the proof, formalized
+        it in Lean and assisted with drafting and checking the manuscript.
+        Codex prepared the standalone modules and metadata for this repository.
+  notes: The source paper describes the production process in its section on AI use.
+status:
+  scope: >-
+    Three results for finite Euclidean networks. The Hausdorff measure
+    corollary in the paper is outside the scope of the Lean development.
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: GP.markedGP
+      file: Solution.lean
+      sorry_count: 0
+    - declaration: GP.gilbert_pollak
+      file: Solution.lean
+      sorry_count: 0
+    - declaration: GP.ratio_minimum
+      file: Solution.lean
+      sorry_count: 0
+fidelity:
+  divergences: >-
+    Finite connected networks represent tree costs. Each admits a spanning
+    tree of its terminal component at no greater cost. Marks at endpoints
+    may also supply redundant links. The README explains both conventions.
+    The Challenge contains three intentional statement holes. All three
+    proofs are in the independent Solution module.
+review:
+  status: self-assessed
+  notes: >-
+    Codex checked the three public theorem types and their axiom dependencies
+    locally on Lean 4.36.0. No independent human review of this package or
+    claim of priority is asserted.
