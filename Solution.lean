@@ -13,6 +13,13 @@ public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.Ring
 public import Mathlib.Topology.Order.IntermediateValue
 
+/-
+Network definitions as in Tejasvi Singh Tomar, The Steiner ratio is at least 0.8564, §7.
+https://github.com/tejasvi/steiner-ratio-bound/blob/99f1d7369809171ee9d495ba15c58fa4e2d3cc59/lean/S43/Statements.lean#L25-L41
+This version generalizes the graph and connectivity to arbitrary vertex types
+and factors the endpoint condition into Internal. The source is licensed under Apache-2.0.
+-/
+
 @[expose] public section
 
 set_option autoImplicit false

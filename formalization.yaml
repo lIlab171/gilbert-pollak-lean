@@ -40,6 +40,13 @@ sources:
     type: paper
     relationship: background
     note: The introduction to the source paper explains the relation to the cost of marks.
+  - title: The Steiner ratio is at least 0.8564
+    authors: [Tejasvi Singh Tomar]
+    id: https://hexagonmath.org/2611.00379v2
+    location: Section 7
+    type: paper
+    relationship: background
+    note: The finite network conventions are the ones cited in the Lean discussion of the source paper.
 related_formalizations:
   - id: https://arxiv.org/src/2612.20640v1/anc/lean-atlas.zip
     relationship: builds-on
@@ -56,15 +63,36 @@ related_formalizations:
   - id: 'https://palomar-registry.org/entry?id=PALOMAR-2026-12-18-000017&version=1'
     relationship: independent
     note: Ji Zeng proves the planar network inequality via balanced trees and subdivisions.
+  - id: 'https://github.com/tejasvi/steiner-ratio-bound/blob/99f1d7369809171ee9d495ba15c58fa4e2d3cc59/lean/S43/Statements.lean#L25-L41'
+    relationship: other
+    note: >-
+      Our definitions agree with Tomar's for networks in the complex plane.
+      We generalize the graph and connectivity to arbitrary vertex types
+      and extract the endpoint condition as GP.Internal. No theorems or
+      certificates from that development are imported.
 automation:
   methods:
+    - method: other
+      framework: OpenAI ChatGPT Pro
+      tool_setup: Explored mathematical approaches and intermediate arguments.
     - method: agent
       framework: OpenAI Codex
-      tool_setup: >-
-        After exploratory work with ChatGPT, Codex found the proof, formalized
-        it in Lean and assisted with drafting and checking the manuscript.
-        Codex prepared the standalone modules and metadata for this repository.
-  notes: The source paper describes the production process in its section on AI use.
+      tool_setup: Coordinated the exploration, ran computations and checked intermediate arguments.
+    - method: autonomous
+      framework: OpenAI Codex
+      tool_setup: Found the proof in a subsequent autonomous search using the available research notes.
+    - method: agent
+      framework: OpenAI Codex
+      tool_setup: Formalized the proof in Lean and checked the statements and axiom dependencies.
+    - method: agent
+      framework: OpenAI Codex
+      tool_setup: Assisted with drafting and checking the manuscript.
+    - method: agent
+      tool_setup: A separate AI agent reviewed an earlier draft of the mathematical argument.
+    - method: agent
+      framework: OpenAI Codex
+      tool_setup: Prepared the standalone Lean modules, documentation and Palomar metadata.
+  notes: See the Use of AI section of the paper and the authorship account in the README.
 status:
   scope: >-
     Three results for finite Euclidean networks. The Hausdorff measure
